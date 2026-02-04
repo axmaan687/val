@@ -1,0 +1,171 @@
+/* ===========================
+   GLOBAL RESET
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+body {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f, #ff9a9e);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: white;
+}
+
+/* ===========================
+   PAGE LAYOUT
+=========================== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+h1 {
+  font-size: 3.2rem;
+  margin-bottom: 20px;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 500px;
+  opacity: 0.95;
+  margin-bottom: 40px;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+.btn {
+  position: relative;              /* FIXES WHITE SHADE */
+  overflow: hidden;                /* FIXES WHITE SHADE */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 26px;
+  border-radius: 50px;
+
+  background: linear-gradient(135deg, #ffffff, #ffe5ec);
+  color: #ff4d6d;
+  font-weight: 600;
+  font-size: 1rem;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 14px 35px rgba(255, 80, 120, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===========================
+   BUTTON HOVER EFFECT
+=========================== */
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 20px 45px rgba(255, 80, 120, 0.65);
+}
+
+/* ===========================
+   BUTTON SHINE ANIMATION
+=========================== */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+
+  transition: left 0.6s ease;
+}
+
+.btn:hover::before {
+  left: 120%;
+}
+
+/* ===========================
+   HEART FLOATING ANIMATION
+=========================== */
+.heart {
+  position: absolute;
+  bottom: -10%;
+  font-size: 22px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+/* ===========================
+   HEART KEYFRAMES
+=========================== */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ===========================
+   PAGE FADE IN
+=========================== */
+.page {
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  p {
+    font-size: 1.05rem;
+  }
+
+  .btn {
+    padding: 12px 28px;
+  }
+}
